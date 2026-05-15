@@ -6,20 +6,18 @@ import { router } from "@/app/router";
 import { AuthSyncProvider } from "@/features/auth/auth-sync-provider";
 import { clerkPublishableKey } from "@/lib/env";
 
+if (!clerkPublishableKey) {
+  throw new Error("Missing VITE_CLERK_PUBLISHABLE_KEY");
+}
+
 export function AppProviders() {
-  const app = (
-    <ThemeProvider>
-      <RouterProvider router={router} />
-    </ThemeProvider>
-  );
-
-  if (!clerkPublishableKey) {
-    return app;
-  }
-
   return (
     <ClerkProvider publishableKey={clerkPublishableKey}>
-      <AuthSyncProvider>{app}</AuthSyncProvider>
+      <AuthSyncProvider>
+        <ThemeProvider>
+          <RouterProvider router={router} />
+        </ThemeProvider>
+      </AuthSyncProvider>
     </ClerkProvider>
   );
 }
